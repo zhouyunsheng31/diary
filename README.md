@@ -1,5 +1,7 @@
 # 日记本
 
+> 🌐 线上地址：<https://diary-seven-brown.vercel.app> · 仓库：<https://github.com/zhouyunsheng31/diary>
+
 一个纯粹的日记本 Web 应用：每天一页，日历翻页，待办随行。
 
 - **首屏即日记**：打开就是今天的输入框，写完自动保存到今天
