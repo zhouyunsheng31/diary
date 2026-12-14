@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rule: #e7dcc7;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #f4eee2;
+  background-image:
+    radial-gradient(circle at 8% -12%, rgba(190, 58, 36, 0.06), transparent 42%),
+    radial-gradient(circle at 94% -4%, rgba(43, 38, 32, 0.05), transparent 38%);
+  color: #2b2620;
+}
+
+::selection {
+  background: rgba(190, 58, 36, 0.18);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 纸张横线纹理：textarea 与内容区共用 —— */
+.paper-lines {
+  background-color: #fffcf5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--rule) 28px
+  );
+  background-attachment: local;
+  line-height: 28px;
+}
+
+textarea.paper-lines {
+  /* 让文字落在横线上 */
+  padding-top: 34px;
+  resize: none;
+}
+
+textarea.paper-lines::placeholder {
+  color: #b9ab94;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(190, 58, 36, 0.45);
+  outline-offset: 2px;
+}
+
+/* —— 印章：全站唯一的签名元素，只在日期处用红 —— */
+.seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid rgba(190, 58, 36, 0.8);
+  border-radius: 10px;
+  color: #be3a24;
+  background: rgba(190, 58, 36, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(190, 58, 36, 0.25);
+  transform: rotate(-7deg);
+  font-weight: 700;
+  user-select: none;
+}
+
+.seal-anim {
+  animation: seal-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes seal-drop {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.save-flash {
+  animation: save-flash 1.2s ease both;
+}
+
+@keyframes save-flash {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 薄滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d5c7ab transparent;
+}
